@@ -1,0 +1,1 @@
+For the first few versions, all calls are blocking by default.
