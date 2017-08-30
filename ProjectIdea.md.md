@@ -2,6 +2,8 @@ For the first few versions, all calls are blocking by default.
 
 This documentation is intended to be used as a guide to instruct the implementation of this Interface in different programming languages. Please refer to language specific guide if you want to use this interface.
 
+The function that can be called must take a single string as argument and return a single string as result. It is up to the specific implementer on how the strings are encoded and decoded. It is recommended to use encodings like JSON pass complex data structure.
+
 ## Calling Introduction
 
 Calls are made via command line with three command line arguments.
@@ -18,9 +20,8 @@ Callee will read `input-pipe` for one line only. This line contains string in JS
 ```json
 {
     "name": "FUNCTION_NAME",
-    "args": [
-             "ARG1_VALUE", "ARG2_VALUE", ... 
-            ]
+    "args": "ARG_VALUE"
+             
 }
 ```
 The callee will then call the function denoted by `FUNCTION_NAME` with the argument list, and write to `output-pipe` one line in the following JSON format.
