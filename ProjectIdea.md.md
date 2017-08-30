@@ -4,6 +4,12 @@ This documentation is intended to be used as a guide to instruct the implementat
 
 The function that can be called must take a single string as argument and return a single string as result. It is up to the specific implementer on how the strings are encoded and decoded. It is recommended to use encodings like JSON pass complex data structure.
 
+- [Calling Introduction](#calling-introduction)
+- [Callee Responsibility](#callee-responsibility)
+- [Caller Responsibility](#caller-responsibility)
+
+
+
 ## Calling Introduction
 
 Calls are made via command line with three command line arguments.
