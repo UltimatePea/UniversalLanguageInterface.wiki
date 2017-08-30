@@ -1,1 +1,86 @@
 For the first few versions, all calls are blocking by default.
+
+This documentation is intended to be used as a guide to instruct the implementation of this Interface in different programming languages. Please refer to language specific guide if you want to use this interface.
+
+## Calling Introduction
+
+Calls are made via command line with three command line arguments.
++ `mode` -- either `single`, `stream`. I will probably implement `single` only as of 0.x ~ 1.0 release. I will bring `stream` in ASAP. I plan to add `server` which accepts incoming function calls via network in 2.x versions.
+
++ `--input-pipe` -- the file path for caller -> callee unix named pipe. 
+
++ `--output-pipe` -- the file path for callee -> caller unix named pipe.
+
+## Callee Responsibility
+
+Callee will read `input-pipe` for one line only. This line contains string in JSON format for the function the the caller intended to call. The JSON will look like the following
+
+```json
+{
+    "name": "FUNCTION_NAME",
+    "args": [
+             "ARG1_VALUE", "ARG2_VALUE", ... 
+            ]
+}
+```
+The callee will then call the function denoted by `FUNCTION_NAME` with the argument list, and write to `output-pipe` one line in the following JSON format.
+```json
+{
+     "code":200,
+     "return_val":"RETURN_VAL_IN_STRING"
+}
+```
+**Note that all values (arguments, return value, function names) are strings.**
+
+If an error occurred during the calling, the callee should try its best not to crash the program but instead write the following JSON to `output-pipe`.
+```json
+{
+      "code":500,
+      "message":"ERROR_REASON"
+}
+```
+
+## Caller Responsibility 
+
+The caller is responsible for creating subprocess and necessary pipes.
+
+Due to the nature of blocking of opening FIFOs on unix, the procedure must be followed exactly to avoid stuck.
+
+Steps:
+
+1. Caller Construct temporary FIFOs. 
+
+The recommended practice is to create a temporary directory under system temporary directory. Then use `mkfifo` to create two `fifo`s, `inp` for caller -> callee communication and `outp` for callee -> caller communication.
+
+Please make sure security is handled properly here. Document any insecure operations using `TODO`.
+
+2. Caller create and start a another process. 
+
+The starting process should be non blocking, to allow open files for constructed `fifo`s.
+
+3. Caller opens `inp` in `WriteMode` and write one line:
+
+```json
+{
+    "name": "FUNCTION_NAME",
+    "args": [
+             "ARG1_VALUE", "ARG2_VALUE", ... 
+            ]
+}
+```
+
+4. Caller opens `outp` in `ReadMode` 
+
+5. Caller `join` to wait for the subprocess to finish.
+
+6. Caller read one line from `outp` and parse the output
+
+7. Caller check response code and make necessary actions.
+
+8. Caller delete the temporary FIFO (`inp`, `outp`) and the temporary directory.
+
+9. Caller returns the resulting object to the host program.
+
+**It is important to remove temporary directory for cleaning up**
+
+**Note: the child process will stuck until both input and output pipes are open**
