@@ -1,3 +1,3 @@
 Welcome to the UniversalLanguageInterface wiki!
 
-[Language Implementation Guide](LanguageImplementationGuide.md)
+[Language Implementation Guide](Language-Implementation-Guide)
