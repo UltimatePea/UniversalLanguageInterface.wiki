@@ -5,7 +5,7 @@ This documentation is intended to be used as a guide to instruct the implementat
 ## Calling Introduction
 
 Calls are made via command line with three command line arguments.
-+ `mode` -- either `single`, `stream`. I will probably implement `single` only as of 0.x ~ 1.0 release. I will bring `stream` in ASAP. I plan to add `server` which accepts incoming function calls via network in 2.x versions.
++ `mode` -- either `single`, `stream`. I will probably implement `single` only as of 0.x ~ 1.0 release. I will bring `stream` in 2.x. I plan to add `server` which accepts incoming function calls via network in 3.x versions.
 
 + `--input-pipe` -- the file path for caller -> callee unix named pipe. 
 
