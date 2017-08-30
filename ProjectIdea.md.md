@@ -64,9 +64,7 @@ The starting process should be non blocking, to allow open files for constructed
 ```json
 {
     "name": "FUNCTION_NAME",
-    "args": [
-             "ARG1_VALUE", "ARG2_VALUE", ... 
-            ]
+    "args": "ARG_VALUE"
 }
 ```
 
