@@ -1,13 +1,11 @@
-For the first few versions, all calls are blocking by default.
-
-This documentation is intended to be used as a guide to instruct the implementation of this Interface in different programming languages. Please refer to language specific guide if you want to use this interface.
-
-The function that can be called must take a single string as argument and return a single string as result. It is up to the specific implementer on how the strings are encoded and decoded. It is recommended to use encodings like JSON pass complex data structure.
-
 - [Calling Introduction](#calling-introduction)
 - [Callee Responsibility](#callee-responsibility)
 - [Caller Responsibility](#caller-responsibility)
 
+
+This documentation is intended to be used as a guide to instruct the implementation of this Interface in different programming languages. Please refer to language specific guide if you want to use this interface.
+
+The function that can be called must take a single string as argument and return a single string as result. It is up to the specific implementer on how the strings are encoded and decoded. It is recommended to use encodings like JSON pass complex data structure.
 
 
 ## Calling Introduction
