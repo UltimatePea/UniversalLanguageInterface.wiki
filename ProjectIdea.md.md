@@ -45,6 +45,8 @@ If an error occurred during the calling, the callee should try its best not to c
 
 The caller is responsible for creating subprocess and necessary pipes.
 
+Calling mode. Caller is handles calling mode differently for different programming languages. For compiled binary languages, caller will specify a single program name, e.g. (`someprog/a.out`). For interpreted language, caller can accept interpreter name, e.g. (`python3`) and a program file name, e.g. (`uli_exposed.py`).
+
 Due to the nature of blocking of opening FIFOs on unix, the procedure must be followed exactly to avoid stuck.
 
 Steps:
