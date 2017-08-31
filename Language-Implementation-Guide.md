@@ -11,7 +11,7 @@ The function that can be called must take a single string as argument and return
 ## Calling Introduction
 
 Calls are made via command line with three command line arguments.
-+ `mode` -- either `single`, `stream`. I will probably implement `single` only as of 0.x ~ 1.0 release. I will bring `stream` in 2.x. I plan to add `server` which accepts incoming function calls via network in 3.x versions.
++ `--mode` -- either `single`, `stream`. I will probably implement `single` only as of 0.x ~ 1.0 release. I will bring `stream` in 2.x. I plan to add `server` which accepts incoming function calls via network in 3.x versions.
 
 + `--input-pipe` -- the file path for caller -> callee unix named pipe. 
 
